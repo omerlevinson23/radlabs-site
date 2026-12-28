@@ -5,6 +5,7 @@ import { Head, WhatsAppButton } from './ui.jsx'
 import Contact from './Contact.jsx'
 import Statement from './Statement.jsx'
 import HeroScene from './HeroScene.jsx'
+import RadonStory from './RadonStory.jsx'
 import RadonGauge from './RadonGauge.jsx'
 
 // Hero, posture Index: a small head, one sentence, the action, then the service index as the lead.
@@ -114,23 +115,15 @@ function RadonIntro() {
   )
 }
 
-// One service opened as a case: the home radon test, its four stages and its price.
+// One service opened as a case: the home radon test as a scroll story (RadonStory), then what you get.
 function Case() {
   const s = services['radon-home']
   return (
     <section id="process" aria-labelledby="process-title" className="section" data-sc-act="flow">
       <div className="container">
         <Head id="process-title" title="בדיקת ראדון לדירה, מקרוב" lead="ארבעה שלבים, מהפנייה הראשונה ועד התעודה." />
-        <div className="split">
-          <ol className="stages">
-            {steps.map(st => (
-              <li key={st.title}>
-                <h3>{st.title}</h3>
-                <p>{st.text}{st.time ? `, ${st.time}` : ''}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="plate glass" data-sc-reveal="up" data-sc-reveal-at="0.12 0.42">
+        <RadonStory />
+        <div className="plate glass story__more">
             {s.price
               ? <><p className="plate__label">מחיר לדירה</p><p className="plate__price">{s.price}</p></>
               : <p className="plate__price plate__price--s">{contact.promise}</p>}
@@ -138,7 +131,6 @@ function Case() {
             <ul className="ticks">{s.points.map(p => <li key={p}>{p}</li>)}</ul>
             <a className="link" href={href('radon-home')} onClick={e => navigate(e, 'radon-home')}>כל הפרטים על הבדיקה</a>
           </div>
-        </div>
       </div>
     </section>
   )

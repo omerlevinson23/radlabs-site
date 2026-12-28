@@ -380,3 +380,21 @@ html { scroll-behavior: auto; }
 .hero3d__caption { position: relative; z-index: 1; align-self: start; margin: var(--space-md); max-width: 24ch; font-size: var(--text-sm); color: var(--color-muted); }
 .hero3d--flat { min-height: 0; }
 .hero3d--flat .hero3d__caption { display: none; }
+
+/* ---- how it works as a scroll story (RadonStory.jsx) ---- */
+.story { display: grid; gap: var(--space-lg); }
+@media (min-width: 60rem) { .story { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); align-items: start; } }
+.story__steps li { transition: opacity .3s ease; }
+.story:not(.story--flat) .story__steps li:not(.is-on) { opacity: .45; }
+.story__steps li.is-on::before { color: var(--rx-danger); }
+.story__pick { all: unset; cursor: pointer; border-radius: 6px; }
+.story__pick:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.story__stage { position: sticky; top: calc(var(--nav-h, 80px) + 24px); padding: 0; overflow: hidden; min-height: 24rem; aspect-ratio: 4 / 3; display: grid; }
+.story__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.story__say { position: relative; z-index: 1; align-self: end; justify-self: start; margin: var(--space-md); padding: 8px 14px; border-radius: 999px; background: color-mix(in oklab, var(--color-plate) 82%, transparent); font-size: var(--text-sm); color: var(--color-ink); }
+.story__say .fig { color: var(--color-muted); margin-inline-end: 6px; }
+@media (max-width: 59.99rem) {
+  .story__stage { order: -1; top: calc(var(--nav-h, 72px) + 8px); z-index: 2; min-height: 0; aspect-ratio: auto; height: 38svh; }
+}
+.story__more { margin-top: var(--space-xl); }
+@media (prefers-reduced-motion: reduce) { .story__steps li { transition: none; } }
