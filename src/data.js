@@ -18,11 +18,10 @@ export const contact = {
 export const waLink = (text = contact.whatsappText) =>
   `https://wa.me/${contact.mobileIntl}?text=${encodeURIComponent(text)}`
 
-// The three labs, from the current site.
+// Where the labs are. Omer, 2026-12-28: there are only two labs, both in Kadima (the old site's Be'er Sheva and
+// Petah Tikva entries are gone).
 export const labs = [
-  { city: 'קדימה', what: 'משרד ראשי ומעבדה לקרינה סביבתית', address: 'רוטשילד 54ב׳', phone: '09-7938339' },
-  { city: 'באר שבע', what: 'המעבדה למדידות קרינה סביבתית', address: 'בקמפוס אוניברסיטת בן-גוריון בנגב', phone: null },
-  { city: 'פתח תקווה', what: 'מעבדה בניהול נתן לביא', address: 'העצמאות 10', phone: null },
+  { city: 'קדימה', what: 'משרד ראשי ושתי מעבדות', address: 'רוטשילד 54ב׳', phone: '09-7938339' },
 ]
 
 // The four audience paths on the homepage. Each links to service pages below.
