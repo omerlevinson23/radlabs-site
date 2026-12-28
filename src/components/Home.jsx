@@ -4,6 +4,7 @@ import { href, navigate, sectionHref } from '../router.js'
 import { Head, WhatsAppButton } from './ui.jsx'
 import Contact from './Contact.jsx'
 import Statement from './Statement.jsx'
+import HeroScene from './HeroScene.jsx'
 import RadonGauge from './RadonGauge.jsx'
 
 // Hero, posture Index: a small head, one sentence, the action, then the service index as the lead.
@@ -82,7 +83,7 @@ function Index({ who, setWho }) {
 }
 
 
-// The hero alone on the first screen: what is sold and to whom, the two actions, the permit number cast beside it.
+// The hero alone on the first screen: what is sold and to whom, the two actions, the 3D radon scene with the permit badge beside it.
 function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="hero" data-enter data-sc-act="flow">
@@ -95,11 +96,7 @@ function Hero() {
             <WhatsAppButton text="שלום, אשמח לשאול על בדיקת ראדון" label="שאלה בוואטסאפ" />
           </div>
         </div>
-        <div className="plate cast glass" data-sc-parallax="-0.12">
-          <span className="cast__label">היתר מס׳</span>
-          <span className="cast__fig fig">{contact.permit}</span>
-          <span className="cast__unit">מהמשרד להגנת הסביבה</span>
-        </div>
+        <HeroScene />
       </div>
     </section>
   )
