@@ -205,11 +205,11 @@ function Luft() {
   )
 }
 
-// The three labs, as a table inside the about section.
+// Where the labs are, as a table inside the about section.
 function Where() {
   return (
     <div id="labs" className="container about__labs">
-      <h3 id="labs-title">שלוש מעבדות בארץ</h3>
+      <h3 id="labs-title">שתי מעבדות בקדימה</h3>
       <div className="table-scroll">
         <table className="labs" aria-labelledby="labs-title">
           <thead><tr><th scope="col">עיר</th><th scope="col">מה יש שם</th><th scope="col">כתובת</th><th scope="col">טלפון</th></tr></thead>
